@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compară Mașini - CarDeal Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Enable class-based dark mode for theme toggle
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-gray-600 bg-clip-text text-transparent">
+                            <i class="fas fa-car mr-2"></i>CarDeal Hub
+                        </h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Acasă</a>
+                        <a href="catalog.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Catalog</a>
+                        <a href="compare.html" class="nav-link text-blue-600 dark:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Compară</a>
+                        <a href="favorites.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Favorite</a>
+                        <a href="contact.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+                <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 block px-3 py-2 rounded-md text-base font-medium transition-colors">Acasă</a>
+                <a href="catalog.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 block px-3 py-2 rounded-md text-base font-medium transition-colors">Catalog</a>
+                <a href="compare.html" class="text-blue-600 dark:text-blue-400 block px-3 py-2 rounded-md text-base font-medium">Compară</a>
+                <a href="favorites.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 block px-3 py-2 rounded-md text-base font-medium transition-colors">Favorite</a>
+                <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 block px-3 py-2 rounded-md text-base font-medium transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="pt-16 bg-gradient-to-r from-blue-600 to-gray-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-white text-center">
+                Compară Mașini
+            </h1>
+            <p class="text-xl text-white/90 text-center mt-4">
+                Selectează până la 3 mașini pentru a le compara. Analizează specificațiile, prețurile și consumul pentru a lua cea mai bună decizie.
+            </p>
+        </div>
+    </div>
+
+    <!-- Car Selection -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8 transition-colors duration-300">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                <i class="fas fa-plus mr-2 text-blue-600"></i>Adaugă Mașini pentru Comparare
+            </h2>
+            
+            <!-- Car Selection Dropdown -->
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                <div class="flex-1">
+                    <select id="car-selector" class="w-full py-3 px-4 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors">
+                        <option value="">Selectează o mașină...</option>
+                    </select>
+                </div>
+                <button id="add-to-compare" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Adaugă pentru Comparare
+                </button>
+            </div>
+            
+            <!-- Selected Cars Preview -->
+            <div id="selected-cars" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Selected cars will appear here -->
+            </div>
+            
+            <div class="flex justify-between items-center mt-6">
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <span id="selected-count">0</span>/3 mașini selectate
+                </p>
+                <button id="clear-comparison" class="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 font-medium transition-colors">
+                    <i class="fas fa-trash mr-1"></i>Șterge Tot
+                </button>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div id="comparison-section" class="hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden transition-colors duration-300">
+                <div class="p-6 bg-gradient-to-r from-blue-600 to-gray-600">
+                    <h2 class="text-2xl font-bold text-white">
+                        <i class="fas fa-balance-scale mr-2"></i>Tabel de Comparare
+                    </h2>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table id="comparison-table" class="w-full">
+                        <thead class="bg-gray-50 dark:bg-gray-700">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Specificații</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-body" class="divide-y divide-gray-200 dark:divide-gray-600">
+                            <!-- Comparison rows will be generated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="text-center py-16">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-12 transition-colors duration-300">
+                <i class="fas fa-balance-scale text-6xl text-gray-400 mb-6"></i>
+                <h3 class="text-2xl font-semibold text-gray-600 dark:text-gray-400 mb-4">
+                    Nu ai selectat încă nicio mașină pentru comparare
+                </h3>
+                <p class="text-gray-500 dark:text-gray-500 mb-6">
+                    Selectează cel puțin 2 mașini din catalogul nostru pentru a le compara
+                </p>
+                <a href="catalog.html" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 inline-block">
+                    Vezi Catalogul
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transform scale-0 transition-all duration-300 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/compare.js"></script>
+</body>
+</html>
